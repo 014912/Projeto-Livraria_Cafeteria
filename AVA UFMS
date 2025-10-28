@@ -1,0 +1,32 @@
+slq_script = '' '' ''
+-- Criar a tabela produtos
+CREATE TABLE produtos (
+    id_produto INT PRIMARY KEY,
+    nome_produto VARCHAR (255) NOT NULL,
+    estoque INT NOT NULL
+);
+-- Inserir dados na tabela produtos
+INSERT INTO produtos (id_produto, nome_produto, preco, estoque) VALUES
+(1, 'O Senhor dos Anéis', 59.90, 10),
+(2, 'Café Gourmet', 25.50, 50),
+(3, 'Kindle Paperwhite', 499.00, 5);
+
+-- Criar a tabela pedidos
+CREATE TABLE pedidos (
+    id_pedido INT PRIMARY KEY,
+    data_pedido DATE NOT NULL,
+    id_produto INT,
+    quantidade INT NOT NULL,
+    FOREIGN KEY (id_produto) REFERENCES produtos(id_produto)
+);
+
+-- Inserir dados na tabela pedidos
+INSERT INTO pedidos (id_pedido, data_pedido, id_produto, quantidade) VALUES
+(101, '2023-10-26', 1, 1),
+(102, '2023-10-27', 2, 2),
+(103, '2023-10-27', 1, 1),
+(104, '2023-10-27', 3, 1);
+"""
+
+with open('livraria_cafeteria.sql', 'w') as f:
+    f.write(sql_script)
